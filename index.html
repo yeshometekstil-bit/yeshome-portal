@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2a44">
+<title>YESHOME Sipariş</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f5f6f8;color:#101828;font-size:15px}
+header{background:#fff;border-bottom:1px solid #eceff3;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+.brand{font-size:12px;color:#667085}
+h1{font-size:19px;margin:2px 0 0;font-weight:700}
+.search{margin-top:10px;display:flex;gap:8px}
+.search input{flex:1;height:44px;border-radius:12px;border:1px solid #e3e8ef;background:#f2f4f7;padding:0 12px;font-size:15px;outline:none}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:none;border-radius:10px;padding:7px 12px;font-size:13px;background:#f2f4f7;color:#344054}
+.chip.on{background:#0f2a44;color:#fff}
+main{padding:12px 12px 140px;max-width:720px;margin:0 auto}
+.card{background:#fff;border:1px solid #e6e9ee;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.img{width:62px;height:62px;border-radius:10px;background:#eef1f5;object-fit:cover;flex-shrink:0}
+.nm{font-weight:600;font-size:14.5px;line-height:1.25}
+.mu{color:#667085;font-size:12.5px}
+.price{font-weight:700;font-size:15px}
+.tag{display:inline-block;border-radius:8px;padding:2px 7px;font-size:11.5px;margin-left:6px}
+.t-VAR{background:#e7f6ee;color:#16794a}.t-AZ{background:#fff4e0;color:#a15c00}.t-YOK{background:#f2f4f7;color:#667085}
+.qty{display:flex;align-items:center;gap:6px}
+.qb{width:34px;height:34px;border-radius:10px;border:none;background:#eef2f7;color:#0f2a44;font-size:19px}
+.qn{min-width:28px;text-align:center;font-weight:700}
+.add{width:38px;height:38px;border-radius:11px;border:none;background:#0f2a44;color:#fff;font-size:21px}
+.more{width:100%;height:46px;border-radius:12px;border:1px solid #d0d5dd;background:#fff;font-size:14.5px;color:#0f2a44;font-weight:600}
+.cartbar{position:fixed;left:12px;right:12px;bottom:76px;background:#0f2a44;color:#fff;border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;font-weight:600;max-width:696px;margin:0 auto;border:none;font-size:15px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e6e9ee;display:flex;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:none;background:none;font-size:12px;color:#98a2b3;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button b{font-size:19px;font-weight:400}
+nav button.on{color:#0f2a44;font-weight:700}
+.badge{background:#e5484d;color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-left:3px}
+.btn{width:100%;height:52px;border-radius:14px;border:none;font-size:16px;font-weight:700;color:#fff;background:#16794a}
+.btn:disabled{opacity:.5}
+textarea{width:100%;min-height:70px;border-radius:12px;border:1px solid #e3e8ef;padding:10px;font-size:15px;font-family:inherit}
+.hero{background:#0f2a44;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.hero small{color:#9fb3c8}
+.big{font-size:26px;font-weight:700;margin:4px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid #f0f2f5;font-size:14px}
+.st{border-radius:8px;padding:3px 8px;font-size:12px;white-space:nowrap}
+.msg{background:#fff;border:1px solid #e6e9ee;border-radius:14px;padding:18px;text-align:center;color:#667085}
+.ok{background:#e7f6ee;color:#16794a;border-radius:14px;padding:18px;text-align:center;font-weight:600}
+.err{background:#fdecec;color:#b42318;border-radius:12px;padding:12px;margin-bottom:10px}
+h2{font-size:16px;margin:16px 2px 8px}
+@media print{header,nav,.cartbar,.noprint{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">YESHOME Grup Tekstil</div>
+ <h1 id="hello">Yükleniyor…</h1>
+ <div id="searchWrap">
+  <div class="search"><input id="q" type="search" placeholder="Model, renk veya ölçü ara" autocomplete="off"></div>
+  <div class="chips" id="groups"></div>
+ </div>
+</header>
+<main id="main"></main>
+<button class="cartbar" id="cartbar" style="display:none" onclick="go('cart')"></button>
+<nav>
+ <button id="n-cat" class="on" onclick="go('cat')"><b>▦</b>Ürünler</button>
+ <button id="n-cart" onclick="go('cart')"><b>🛒&#xFE0E;</b><span>Sepet<span id="cartCount"></span></span></button>
+ <button id="n-me" onclick="go('me')"><b>◉</b>Hesabım</button>
+</nav>
+<script>
+const API='https://ukkrcxxvestmfsuoqkdc.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_fiTSuAdTHO7eTxUWBRFoyQ_Pe6V0CxD';
+const TOKEN=(new URLSearchParams(location.search).get('k')||location.hash.replace(/^#k=/,'')||'').trim();
+const CART_KEY='yeshome_cart_'+TOKEN.slice(0,12);
+let info=null, items=[], groups=[], group='', q='', offset=0, done=false, view='cat', loading=false;
+let cart={}; try{cart=JSON.parse(localStorage.getItem(CART_KEY)||'{}')||{};}catch(e){cart={};}
+const $=id=>document.getElementById(id);
+const el=(tag,attrs,...kids)=>{const e=document.createElement(tag);if(attrs)for(const k in attrs){if(k==='class')e.className=attrs[k];else if(k==='text')e.textContent=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else if(k==='style')e.style.cssText=attrs[k];else e.setAttribute(k,attrs[k]);}for(const c of kids){if(c==null||c===false)continue;e.append(c instanceof Node?c:document.createTextNode(String(c)));}return e;};
+async function rpc(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_token:TOKEN},body||{}))});const t=await r.text();let d=null;try{d=JSON.parse(t);}catch(e){}if(!r.ok){throw new Error((d&&(d.message||d.hint))||'Bağlantı hatası');}return d;}
+function cur(){return (info&&info.currency)||'USD';}
+function money(n,c){c=c||cur();const v=Number(n||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});return c==='USD'?v+' $':c==='EUR'?v+' €':v+' TL';}
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}renderCartBar();}
+function cartLines(){return Object.values(cart).filter(x=>x&&x.qty>0);}
+function cartTotal(){return cartLines().reduce((a,x)=>a+x.qty*Number(x.p.price||0),0);}
+function renderCartBar(){const l=cartLines();const n=l.reduce((a,x)=>a+x.qty,0);$('cartCount').innerHTML='';if(l.length)$('cartCount').append(el('span',{class:'badge',text:l.length}));const b=$('cartbar');if(l.length&&view==='cat'){b.style.display='flex';b.replaceChildren(el('span',{text:`Sepet · ${l.length} ürün, ${n} adet`}),el('span',{text:money(cartTotal())}));}else b.style.display='none';}
+const STK={VAR:'Stokta',AZ:'Az kaldı',YOK:'Sipariş üzerine'};
+function setQty(p,n){n=Math.max(0,Math.floor(n));if(n<=0)delete cart[p.id];else cart[p.id]={p,qty:n};saveCart();}
+function qtyCtl(p,onChange){const c=cart[p.id];if(!c)return el('button',{class:'add','aria-label':'Sepete ekle',onclick:()=>{setQty(p,1);onChange();},text:'+'});const box=el('div',{class:'qty'});box.append(el('button',{class:'qb','aria-label':'Azalt',onclick:()=>{setQty(p,(cart[p.id]?.qty||0)-1);onChange();},text:'−'}));const inp=el('input',{type:'number',inputmode:'numeric',value:String(c.qty),style:'width:52px;height:34px;border-radius:10px;border:1px solid #d0d5dd;text-align:center;font-size:15px;font-weight:700'});inp.addEventListener('change',()=>{setQty(p,parseInt(inp.value||'0',10)||0);onChange();});box.append(inp);box.append(el('button',{class:'qb','aria-label':'Artır',onclick:()=>{setQty(p,(cart[p.id]?.qty||0)+1);onChange();},text:'+'}));return box;}
+function productCard(p,onChange){const img=p.image?el('img',{class:'img',src:p.image,alt:'',loading:'lazy',referrerpolicy:'no-referrer'}):el('div',{class:'img'});const right=el('div',{});const slot=el('div',{});const refresh=()=>{slot.replaceChildren(qtyCtl(p,()=>{refresh();onChange&&onChange();}));};refresh();
+ return el('div',{class:'card'},img,el('div',{style:'flex:1;min-width:0'},el('div',{class:'nm',text:p.name||p.stock_code}),el('div',{class:'mu',text:[p.stock_code,p.color,p.size].filter(Boolean).join(' · ')}),el('div',{style:'margin-top:4px'},el('span',{class:'price',text:money(p.price)}),el('span',{class:'tag t-'+p.stock,text:STK[p.stock]||''}))),slot);}
+async function loadCat(reset){if(loading)return;loading=true;if(reset){offset=0;done=false;items=[];}try{const d=await rpc('yh_portal_catalog',{p_q:q,p_group:group,p_limit:40,p_offset:offset});const list=(d&&d.items)||[];if(!groups.length&&d&&d.groups){groups=d.groups;renderGroups();}items=items.concat(list);offset+=list.length;if(list.length<40)done=true;}catch(e){showErr(e.message);}finally{loading=false;}if(view==='cat')renderCat();}
+function renderGroups(){const g=$('groups');g.replaceChildren();const mk=(label,val)=>el('button',{class:'chip'+(group===val?' on':''),onclick:()=>{group=val;renderGroups();loadCat(true);},text:label});g.append(mk('Tümü',''));for(const x of groups)g.append(mk(x.charAt(0)+x.slice(1).toLocaleLowerCase('tr-TR'),x));}
+function renderCat(){const m=$('main');m.replaceChildren();if(!items.length&&!loading){m.append(el('div',{class:'msg',text:q?'Aramanıza uygun ürün bulunamadı.':'Ürün bulunamadı.'}));return;}for(const p of items)m.append(productCard(p,renderCartBar));if(!done)m.append(el('button',{class:'more',onclick:()=>loadCat(false),text:loading?'Yükleniyor…':'Daha fazla ürün göster'}));if(info&&Number(info.discount_pct)>0)m.prepend(el('div',{class:'msg',style:'margin-bottom:10px;padding:12px',text:`Sipariş toplamınıza %${Number(info.discount_pct).toLocaleString('tr-TR')} iskonto uygulanır.`}));renderCartBar();}
+function renderCart(){const m=$('main');m.replaceChildren();const l=cartLines();if(!l.length){m.append(el('div',{class:'msg',text:'Sepetiniz boş. Ürünler sekmesinden ekleyebilirsiniz.'}));return;}
+ m.append(el('h2',{text:'Siparişim'}));for(const x of l)m.append(productCard(x.p,renderCart));
+ const yok=l.filter(x=>x.p.stock==='YOK');if(yok.length)m.append(el('div',{class:'mu',style:'margin:4px 4px 10px;color:#a15c00',text:`${yok.length} ürün şu an stokta yok; hazır olunca gönderilir.`}));
+ const note=el('textarea',{placeholder:'Not ekleyin (ör. kargo ile gönderin)'});m.append(note);
+ m.append(el('div',{class:'row',style:'border:none;font-size:16px'},el('span',{text:'Toplam'}),el('b',{text:money(cartTotal())})));
+ const err=el('div');m.append(err);
+ const b=el('button',{class:'btn',text:'Siparişi gönder'});b.onclick=async()=>{b.disabled=true;b.textContent='Gönderiliyor…';err.replaceChildren();try{const d=await rpc('yh_portal_place_order',{p_lines:l.map(x=>({product_id:x.p.id,quantity:x.qty})),p_note:note.value});cart={};saveCart();m.replaceChildren(el('div',{class:'ok'},el('div',{style:'font-size:34px',text:'✓'}),el('div',{text:'Siparişiniz alındı'}),el('div',{style:'font-weight:400;margin-top:6px',text:`Sipariş no: ${d.order_no}. YESHOME hazırladığında size bilgi verecek.`})),el('div',{style:'height:10px'}),el('button',{class:'more',onclick:()=>go('me'),text:'Siparişlerimi gör'}));}catch(e){b.disabled=false;b.textContent='Siparişi gönder';err.replaceChildren(el('div',{class:'err',text:e.message}));}};m.append(b);}
+const ORD={ACIK:['Alındı','#eaf1fb','#1f4e8c'],KISMEN:['Kısmen gönderildi','#fff4e0','#a15c00'],TAMAMLANDI:['Teslim edildi','#e7f6ee','#16794a']};
+const DOC={SATIS:'Satış faturası',SATIS_IADE:'İade',TAHSILAT:'Ödemeniz',ODEME:'Ödeme',ACILIS:'Açılış'};
+async function renderMe(){const m=$('main');m.replaceChildren(el('div',{class:'msg',text:'Yükleniyor…'}));let d;try{d=await rpc('yh_portal_my',{});}catch(e){m.replaceChildren(el('div',{class:'err',text:e.message}));return;}
+ m.replaceChildren();const bal=Number(info.balance||0);
+ m.append(el('div',{class:'hero'},el('small',{text:'Güncel bakiyeniz'}),el('div',{class:'big',text:money(Math.abs(bal))}),el('small',{text:bal>0.004?'Borç bakiyesi':bal<-0.004?'Alacak bakiyesi':'Hesabınız kapalı'}),info.last_payment?el('div',{style:'font-size:12.5px;color:#9fb3c8;margin-top:4px',text:'Son ödeme: '+new Date(info.last_payment).toLocaleDateString('tr-TR')}):null));
+ m.append(el('h2',{text:'Siparişlerim'}));const os=d.orders||[];if(!os.length)m.append(el('div',{class:'msg',text:'Henüz sipariş yok.'}));
+ for(const o of os){const s=ORD[o.status]||[o.status,'#f2f4f7','#667085'];const det=el('div',{style:'display:none;margin-top:8px'});for(const it of (o.items||[]))det.append(el('div',{class:'row',style:'font-size:13px'},el('span',{text:it.name}),el('span',{text:`${Number(it.qty)} adet`+(Number(it.delivered)>0?` · ${Number(it.delivered)} gönderildi`:'')})));
+  const c=el('div',{class:'card',style:'display:block;cursor:pointer',onclick:()=>{det.style.display=det.style.display==='none'?'block':'none';}},el('div',{style:'display:flex;justify-content:space-between;align-items:center;gap:8px'},el('div',{},el('div',{class:'nm',text:o.order_no}),el('div',{class:'mu',text:`${new Date(o.date).toLocaleDateString('tr-TR')} · ${o.lines} ürün${o.source==='PORTAL'?' · portaldan':''}`})),el('span',{class:'st',style:`background:${s[1]};color:${s[2]}`,text:s[0]})),det);m.append(c);}
+ m.append(el('div',{style:'display:flex;justify-content:space-between;align-items:center'},el('h2',{text:'Hesap hareketleri'}),el('button',{class:'chip noprint',onclick:()=>window.print(),text:'Yazdır / PDF'})));
+ const led=d.ledger||[];if(!led.length)m.append(el('div',{class:'msg',text:'Hareket yok.'}));const box=el('div',{class:'card',style:'display:block'});
+ for(const x of led){const dr=Number(x.debit||0),cr=Number(x.credit||0);box.append(el('div',{class:'row'},el('div',{},el('div',{text:DOC[x.type]||x.type||'Hareket'}),el('div',{class:'mu',text:`${new Date(x.date).toLocaleDateString('tr-TR')}${x.desc?' · '+x.desc:''}`})),el('b',{style:`white-space:nowrap;color:${cr>0?'#16794a':'#101828'}`,text:(cr>0?'− ':'')+money(cr>0?cr:dr,(x.currency||cur()).toUpperCase().replace('TL','TRY'))})));}
+ if(led.length)m.append(box);}
+function go(v){view=v;for(const k of ['cat','cart','me'])$('n-'+k).classList.toggle('on',k===v);$('searchWrap').style.display=v==='cat'?'block':'none';window.scrollTo(0,0);if(v==='cat')renderCat();else if(v==='cart')renderCart();else renderMe();renderCartBar();}
+function showErr(t){const m=$('main');m.prepend(el('div',{class:'err',text:t}));}
+let qt=null;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();loadCat(true);},350);});
+(async()=>{if(TOKEN.length<20){$('hello').textContent='Bağlantı geçersiz';$('main').replaceChildren(el('div',{class:'msg',text:'Bu sayfayı YESHOME\'un size gönderdiği bağlantıdan açın.'}));document.querySelector('nav').style.display='none';$('searchWrap').style.display='none';return;}
+ try{info=await rpc('yh_portal_info',{});$('hello').textContent='Merhaba, '+info.name;document.title='YESHOME · '+info.name;}catch(e){$('hello').textContent='Bağlantı açılamadı';$('main').replaceChildren(el('div',{class:'err',text:e.message}));document.querySelector('nav').style.display='none';$('searchWrap').style.display='none';return;}
+ for(const k in cart){if(!cart[k]||!cart[k].p)delete cart[k];}
+ renderCartBar();await loadCat(true);})();
+</script>
+</body>
+</html>
